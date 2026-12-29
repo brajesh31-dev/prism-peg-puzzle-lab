@@ -1,0 +1,3 @@
+# Contributing
+
+Submit focused changes with source, model and browser tests where appropriate. Preserve the exact authored puzzle definitions unless a deliberate puzzle migration is documented and independently checked. Add regression coverage for legal/illegal edge cases; never weaken a failing assertion. Keep keyboard and touch paths functional, use local original visual assets, and avoid new production dependencies. Document actual verification evidence, not aspirational claims.
