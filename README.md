@@ -1,0 +1,51 @@
+# Prism Peg Puzzle Lab
+
+![Original prism engraving](site/art/prism.svg)
+
+An independent silent optical-workshop puzzle, with a real 25-socket board and three authored solvable specimens. Inspired conceptually by the 2025 Global Game Jam theme **Bubble**; no participation, official association, third-party game source, imported artwork or music is claimed. See [provenance](docs/PROVENANCE.md).
+
+## How to play
+
+Choose a specimen, select an occupied socket and then a vacant marked legal landing exactly two sockets away in the same row or column. The intervening peg must be present and is removed. Continue until precisely one peg remains on the engraved target. Undo restores the exact previous plate and its selection. Reset restores the authored opening layout. Illegal movements do not change history.
+
+| Specimen | Initial pegs | Target | Winning sequences |
+| --- | ---: | --- | ---: |
+| Aurora Lens | 6 | R3 C3 | 4 |
+| Cobalt Gate | 8 | R1 C5 | 5 |
+| Ember Prism | 10 | R5 C1 | 622 |
+
+Each legal jump reduces the peg count by one, so any winning sequence requires respectively 5, 7 or 9 jumps. Counts enumerate the ordered winning sequences, not solutions modulo symmetry.
+
+## Architecture
+
+```text
+Native button / keyboard / touch
+            |
+        select peg
+            |
+     legal(board, from, to) --- rejected --> unchanged receipt
+            |
+      jump / save history
+            |
+    board + target + state
+       |             |
+  live receipt    undo/reset
+```
+
+- `site/model.mjs`: pure legal/jump/phase functions and private state machine
+- `site/app.mjs`: native controls, roving focus and status readouts
+- `site/art/prism.svg`: original engraved geometric study
+- `site/style.css`: brass and enamel socket material with reduced-motion support
+- `tests/model.test.mjs`: independent finite legal-move oracle, authored playthroughs and recovery
+- `tests/browser.cjs`: actual native pointer/touch/keyboard journeys at 1280, 768, 390 and 320 widths, both motion preferences
+- `.github/workflows`: pinned verify-before-deploy and CodeQL workflows
+
+## Local use
+
+Serve the `site` directory through a static web server that sends JavaScript modules with a JavaScript MIME type. No runtime packages, external requests, sign-in, persistent storage, or API keys are needed. Node 24 is used for the test workflow. Run `npm test`; the browser fixture additionally needs the pinned test-only Playwright version and an existing Chrome executable as documented in [testing](docs/TESTING.md).
+
+[Model contract](docs/MODEL.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Testing](docs/TESTING.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Support](SUPPORT.md)
+
+## Verification status
+
+The candidate's pure model has been exercised in an isolated JavaScript runtime against 2,560,000 independent ordered-pair checks covering 4,096 bounded board masks. Three winning sequence counts and three authored witness paths matched. Actual hosted browser and Pages deployment are not claimed until the workflow succeeds and a live interaction is observed. No license, package or release publication is included.
