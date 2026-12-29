@@ -1,0 +1,3 @@
+# Provenance
+
+The [Global Game Jam history](https://globalgamejam.org/history) lists Bubble as the 2025 theme. The concept of glass objects and removal is independently implemented as a classic peg-solitaire rule set. No entry, placement, affiliation or licensed official work is claimed. The prism artwork and CSS workshop presentation are original geometry and source. No asset download, audio or externally referenced font is required.
