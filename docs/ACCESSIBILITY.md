@@ -1,0 +1,5 @@
+# Accessibility
+
+The 25 sockets are native buttons with row, column, occupancy, target and possible-landing details. Native Enter/Space activate buttons. Roving tabindex keeps one grid tab stop; arrows navigate without crossing row boundaries, Home/End move within a row, Escape clears selection. The select/Undo/Reset are separately tabbable. A live status reports illegal actions, restored state, dead end and completion. Peg versus target, landing indicator and empty position differ by geometric glyph and label as well as color. Motion reduces to none with the reduced-motion preference.
+
+Responsive CSS adapts the board and register to a single column on smaller screens. Browser fixtures exercise narrow viewports, keyboard navigation and touch activation. These are scoped checks, not a formal accessibility conformity certification.
