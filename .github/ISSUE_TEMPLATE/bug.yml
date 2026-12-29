@@ -1,0 +1,16 @@
+name: Puzzle or interaction defect
+description: Report an actual reproducible issue
+title: "[Bug]: "
+body:
+  - type: input
+    id: specimen
+    attributes:
+      label: Specimen and source/destination coordinates
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior, browser and viewport
+    validations:
+      required: true
